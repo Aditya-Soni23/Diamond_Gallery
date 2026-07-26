@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Gallery | Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover-border: rgba(255, 255, 255, 0.25);
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background Light Orbs */
+        .ambient-light {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .light-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(56, 189, 248, 0.15);
+            top: -100px;
+            left: -100px;
+        }
+
+        .light-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(168, 85, 247, 0.15);
+            bottom: -200px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        header {
+            text-align: center;
+            margin-top: 5rem;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            background: linear-gradient(to right, #ffffff, #71717a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 2rem 4rem 2rem;
+        }
+
+        /* Glassmorphism Card Style */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            text-decoration: none;
+            color: var(--text-main);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--card-hover-border);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5), 
+                        0 0 20px rgba(255, 255, 255, 0.05) inset;
+        }
+
+        .icon-container {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .icon-container {
+            transform: rotate(-5deg) scale(1.1);
+        }
+
+        .icon-container img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-url {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes cardFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.25rem; }
+            .gallery-container { grid-template-columns: 1fr; padding: 0 1.5rem 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Light Effects -->
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <header>
+        <h1>Diamond Gallery</h1>
+        <p>Command Center & Analytics Workspace</p>
+    </header>
+
+    <div class="gallery-container" id="gallery">
+        <!-- Injected via JavaScript -->
+    </div>
+
+    <script>
+        const links = [
+            { 
+                name: "Diamond V4", 
+                url: "https://diamondv4.netlify.app", 
+                icon: "https://diamondv4.netlify.app/assets/DiamondLogo.png" 
+            },
+            { name: "Github", url: "https://github.com/" },
+            { name: "Netlify", url: "https://app.netlify.com/teams/adityasonihyderabad/projects" },
+            { name: "Vercel", url: "https://vercel.com/adityasonihyderabad-3513s-projects" },
+            { name: "Google Analytics", url: "https://analytics.google.com/analytics/web/#/a402300999p547103627/reports/intelligenthome" },
+            { name: "Google Tag Manager", url: "https://tagmanager.google.com/#/home" },
+            { name: "Google Search Console", url: "https://search.google.com/search-console?utm_source=about-page&resource_id=https://diamondv4.netlify.app/" },
+            { name: "Google AdSense", url: "https://adsense.google.com/adsense/u/0/pub-6580182855231179/onboarding" },
+            { 
+                name: "Microsoft Clarity", 
+                url: "https://clarity.microsoft.com/projects/view/xsezi7x7b8/dashboard?date=Last%203%20days", 
+                icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIdas8IR_92vjSuAfnbn0HdQ3x0TrGJOiq7Jox1iviuw&s=10" 
+            },
+            { name: "PageSpeed Audit", url: "https://pagespeed.web.dev/" }
+        ];
+
+        const galleryContainer = document.getElementById('gallery');
+
+        function getHostname(urlString) {
+            try {
+                return new URL(urlString).hostname.replace('www.', '');
+            } catch (e) {
+                return urlString;
+            }
+        }
+
+        links.forEach((link, index) => {
+            // Uses custom icon if provided, otherwise fetches via Google Favicon API
+            const iconUrl = link.icon || `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(link.url)}&sz=128`;
+            const displayUrl = getHostname(link.url);
+
+            const card = document.createElement('a');
+            card.href = link.url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+            card.className = 'card';
+            card.style.animation = `cardFadeIn 0.5s ease-out ${index * 0.08}s forwards`;
+
+            card.innerHTML = `
+                <div class="icon-container">
+                    <img src="${iconUrl}" alt="${link.name} icon" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(link.name)}&background=random&color=fff&size=128'">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">${link.name}</span>
+                    <span class="card-url">${displayUrl}</span>
+                </div>
+            `;
+
+            galleryContainer.appendChild(card);
+        });
+    </script>
+</body>
+</html>
